@@ -34,6 +34,8 @@ def validate(entry: str) -> None:
         raise ValueError("entry exceeds the character gate")
     if len(entry.split()) > WORD_LIMIT:
         raise ValueError("entry exceeds the word limit")
+    if not entry.endswith(".") or entry.count(".") != 1:
+        raise ValueError("entry must be exactly one sentence")
 
 
 def main() -> int:
